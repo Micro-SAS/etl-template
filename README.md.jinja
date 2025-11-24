@@ -1,0 +1,18 @@
+# {{project_name}}
+
+{{description}}
+
+## Installation
+
+```bash
+uv sync
+```
+
+## Data Structure
+
+The pipeline organizes data into the following structure within `LAKE_ROOT`:
+
+- `lake/raw/<module_name>/`: Raw data stored in Parquet.
+- `lake/staging/<module_name>/`: Cleaned and typed intermediate data.
+- `lake/processed/<module_name>/`: Aggregated "Gold" datasets.
+- `ops`: Operational state (DuckDB). This is used to track any state that needs to be persisted across runs.
