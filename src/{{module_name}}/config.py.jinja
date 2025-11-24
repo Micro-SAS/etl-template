@@ -1,0 +1,42 @@
+"""
+Configuration settings for {{project_name}}.
+
+This file contains constants for API endpoints, file paths, data names,
+state variables, etc.
+"""
+
+import os
+from pathlib import Path
+
+# Api Endpoints
+
+# Api Keys
+# MY_API_KEY: str | None = os.getenv("MY_API_KEY")
+
+# Http Client Configuration
+MAX_RETRIES: int = 5
+RETRY_DELAY_SECONDS: int = 50
+
+# The root directory for all data, configurable via the LAKE_ROOT environment variable.
+# Defaults to a 'data_local' directory in the project root for local development.
+_project_root = Path(__file__).resolve().parents[2]
+LAKE_ROOT = Path(os.getenv("LAKE_ROOT", str(_project_root / "data_local")))
+
+# Operational state directory
+OPS_DIR = LAKE_ROOT / "ops"
+STATE_DB_PATH = OPS_DIR / "{{module_name}}_state.duckdb"
+
+# Data lake layers
+LAKE_DIR = LAKE_ROOT / "lake"
+RAW_DIR = LAKE_DIR / "raw"
+STAGING_DIR = LAKE_DIR / "staging"
+PROCESSED_DIR = LAKE_DIR / "processed"
+
+# Other directories
+LOGS_DIR = LAKE_ROOT / "logs"
+TMP_DIR = LAKE_ROOT / "tmp"
+
+# Source-specific directories within the lake
+{{module_name.upper()}}_RAW_DIR = RAW_DIR / "{{module_name}}"
+{{module_name.upper()}}_STAGING_DIR = STAGING_DIR / "{{module_name}}"
+{{module_name.upper()}}_PROCESSED_DIR = PROCESSED_DIR / "{{module_name}}"
